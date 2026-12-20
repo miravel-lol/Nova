@@ -4,24 +4,92 @@
 
 using namespace geode::prelude;
 
-// NOVA main window
 class NOVAPopup : public Popup {
 protected:
+    CCLabelBMFont* m_pageLabel = nullptr;
+
     bool init() {
-        if (!Popup::init(260.f, 170.f))
+        if (!Popup::init(300.f, 205.f))
             return false;
 
         this->setTitle("NOVA");
 
-        auto label = CCLabelBMFont::create(
-            "NOVA prototype is running!",
-            "bigFont.fnt"
+        auto menu = CCMenu::create();
+        menu->setPosition(CCPointZero);
+
+        struct Tab {
+            char const* title;
+            SEL_MenuHandler callback;
+            float x;
+        };
+
+        Tab tabs[] = {
+            {"Tools", menu_selector(NOVAPopup::onTools), 34.f},
+            {"Stats", menu_selector(NOVAPopup::onStats), 91.f},
+            {"Game", menu_selector(NOVAPopup::onGame), 150.f},
+            {"Theme", menu_selector(NOVAPopup::onTheme), 209.f},
+            {"More", menu_selector(NOVAPopup::onMore), 266.f}
+        };
+
+        for (auto const& tab : tabs) {
+            auto sprite = ButtonSprite::create(tab.title);
+            auto button = CCMenuItemSpriteExtra::create(
+                sprite, this, tab.callback
+            );
+            button->setPosition({tab.x, 23.f});
+            menu->addChild(button);
+        }
+
+        m_mainLayer->addChild(menu);
+
+        showPage(
+            "Welcome to NOVA v0.2.0!\n\n"
+            "Choose a tab below."
         );
 
-        label->setScale(0.45f);
-        m_mainLayer->addChildAtPosition(label, Anchor::Center);
-
         return true;
+    }
+
+    void showPage(char const* text) {
+        if (m_pageLabel) {
+            m_pageLabel->removeFromParentAndCleanup(true);
+            m_pageLabel = nullptr;
+        }
+
+        m_pageLabel = CCLabelBMFont::create(
+            text, "bigFont.fnt"
+        );
+
+        if (!m_pageLabel)
+            return;
+
+        m_pageLabel->setScale(0.38f);
+        m_pageLabel->setAlignment(kCCTextAlignmentCenter);
+        m_pageLabel->setWidth(650.f);
+
+        m_mainLayer->addChildAtPosition(
+            m_pageLabel, Anchor::Center, {0.f, 8.f}
+        );
+    }
+
+    void onTools(CCObject*) {
+        showPage("QUICK TOOLS\n\nTools will be added here.");
+    }
+
+    void onStats(CCObject*) {
+        showPage("STATISTICS\n\nStatistics will be added here.");
+    }
+
+    void onGame(CCObject*) {
+        showPage("GAME SETTINGS\n\nSettings will be added here.");
+    }
+
+    void onTheme(CCObject*) {
+        showPage("APPEARANCE\n\nAnimated gradient is planned.");
+    }
+
+    void onMore(CCObject*) {
+        showPage("UTILITIES\n\nMore tools are coming.");
     }
 
 public:
@@ -38,7 +106,6 @@ public:
     }
 };
 
-// NOVA button in the main menu
 class $modify(NOVAMenuLayer, MenuLayer) {
     struct Fields {
         Ref<NOVAPopup> popup;
