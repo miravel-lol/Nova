@@ -36,6 +36,7 @@ protected:
             auto button = CCMenuItemSpriteExtra::create(
                 sprite, this, tab.callback
             );
+            button->setScale(0.72f);
             button->setPosition({tab.x, 23.f});
             menu->addChild(button);
         }
