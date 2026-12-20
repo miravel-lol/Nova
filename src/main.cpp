@@ -7,7 +7,7 @@ using namespace geode::prelude;
 class NOVAPopup : public Popup {
 protected:
     CCLabelBMFont* m_pageLabel = nullptr;
-
+    CCLayerColor* m_activeHighlight = nullptr;
     bool init() {
         if (!Popup::init(360.f, 220.f))
             return false;
@@ -29,6 +29,13 @@ auto contentPanel = CCLayerColor::create(
 contentPanel->setPosition({105.f, 25.f});
 m_mainLayer->addChild(contentPanel, -1);
 
+        m_activeHighlight = CCLayerColor::create(
+    ccc4(105, 75, 170, 255),
+    76.f, 25.f
+);
+
+m_activeHighlight->setPosition({7.f, 147.f});
+m_mainLayer->addChild(m_activeHighlight, 0);
         auto menu = CCMenu::create();
         menu->setPosition(CCPointZero);
 
@@ -72,7 +79,20 @@ Tab tabs[] = {
         return true;
     }
 
-    void showPage(char const* text) {
+void setActiveTab(int index) {
+    if (!m_activeHighlight)
+        return;
+
+    float positions[] = {
+        160.f, 128.f, 96.f, 64.f, 32.f
+    };
+
+    m_activeHighlight->setPosition({
+        7.f,
+        positions[index] - 13.f
+    });
+}    
+void showPage(char const* text) {
         if (m_pageLabel) {
             m_pageLabel->removeFromParentAndCleanup(true);
             m_pageLabel = nullptr;
@@ -94,25 +114,30 @@ Tab tabs[] = {
         );
     }
 
-    void onTools(CCObject*) {
-        showPage("QUICK TOOLS\n\nTools will be added here.");
-    }
+void onTools(CCObject*) {
+    setActiveTab(0);
+    showPage("QUICK TOOLS\n\nTools will be added here.");
+}
 
-    void onStats(CCObject*) {
-        showPage("STATISTICS\n\nStatistics will be added here.");
-    }
+void onStats(CCObject*) {
+    setActiveTab(1);
+    showPage("STATISTICS\n\nStatistics will be added here.");
+}
 
-    void onGame(CCObject*) {
-        showPage("GAME SETTINGS\n\nSettings will be added here.");
-    }
+void onGame(CCObject*) {
+    setActiveTab(2);
+    showPage("GAME SETTINGS\n\nSettings will be added here.");
+}
 
-    void onTheme(CCObject*) {
-        showPage("APPEARANCE\n\nAnimated gradient is planned.");
-    }
+void onTheme(CCObject*) {
+    setActiveTab(3);
+    showPage("APPEARANCE\n\nAnimated gradient is planned.");
+}
 
-    void onMore(CCObject*) {
-        showPage("UTILITIES\n\nMore tools are coming.");
-    }
+void onMore(CCObject*) {
+    setActiveTab(4);
+    showPage("UTILITIES\n\nMore tools are coming.");
+}
 
 public:
     static NOVAPopup* create() {
