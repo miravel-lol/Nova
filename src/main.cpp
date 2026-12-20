@@ -9,7 +9,7 @@ protected:
     CCLabelBMFont* m_pageLabel = nullptr;
 
     bool init() {
-        if (!Popup::init(300.f, 205.f))
+        if (!Popup::init(360.f, 220.f))
             return false;
 
         this->setTitle("NOVA");
@@ -20,32 +20,36 @@ protected:
         struct Tab {
             char const* title;
             SEL_MenuHandler callback;
-            float x;
+            float y;
         };
 
         Tab tabs[] = {
-            {"Tools", menu_selector(NOVAPopup::onTools), 34.f},
-            {"Stats", menu_selector(NOVAPopup::onStats), 91.f},
-            {"Game", menu_selector(NOVAPopup::onGame), 150.f},
-            {"Theme", menu_selector(NOVAPopup::onTheme), 209.f},
-            {"More", menu_selector(NOVAPopup::onMore), 266.f}
+            {"Tools", menu_selector(NOVAPopup::onTools), 170.f},
+            {"Stats", menu_selector(NOVAPopup::onStats), 137.f},
+            {"Game", menu_selector(NOVAPopup::onGame), 104.f},
+            {"Theme", menu_selector(NOVAPopup::onTheme), 71.f},
+            {"More", menu_selector(NOVAPopup::onMore), 38.f}
         };
 
         for (auto const& tab : tabs) {
             auto sprite = ButtonSprite::create(tab.title);
+
             auto button = CCMenuItemSpriteExtra::create(
                 sprite, this, tab.callback
             );
-            button->setScale(0.72f);
-            button->setPosition({tab.x, 23.f});
+
+            button->setScale(0.62f);
+            button->m_scaleMultiplier = 1.0f;
+            button->setPosition({45.f, tab.y});
+
             menu->addChild(button);
         }
 
         m_mainLayer->addChild(menu);
 
         showPage(
-            "Welcome to NOVA v0.2.0!\n\n"
-            "Choose a tab below."
+            "Welcome to NOVA v0.3.0!\n\n"
+            "Choose a tab on the left."
         );
 
         return true;
@@ -64,12 +68,12 @@ protected:
         if (!m_pageLabel)
             return;
 
-        m_pageLabel->setScale(0.38f);
+        m_pageLabel->setScale(0.34f);
         m_pageLabel->setAlignment(kCCTextAlignmentCenter);
-        m_pageLabel->setWidth(650.f);
+        m_pageLabel->setWidth(430.f);
 
         m_mainLayer->addChildAtPosition(
-            m_pageLabel, Anchor::Center, {0.f, 8.f}
+            m_pageLabel, Anchor::Center, {48.f, 0.f}
         );
     }
 
