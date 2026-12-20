@@ -38,13 +38,13 @@ m_mainLayer->addChild(contentPanel, -1);
             float y;
         };
 
-        Tab tabs[] = {
-            {"Tools", menu_selector(NOVAPopup::onTools), 170.f},
-            {"Stats", menu_selector(NOVAPopup::onStats), 137.f},
-            {"Game", menu_selector(NOVAPopup::onGame), 104.f},
-            {"Theme", menu_selector(NOVAPopup::onTheme), 71.f},
-            {"More", menu_selector(NOVAPopup::onMore), 38.f}
-        };
+Tab tabs[] = {
+    {"Tools", menu_selector(NOVAPopup::onTools), 160.f},
+    {"Stats", menu_selector(NOVAPopup::onStats), 128.f},
+    {"Game", menu_selector(NOVAPopup::onGame), 96.f},
+    {"Theme", menu_selector(NOVAPopup::onTheme), 64.f},
+    {"More", menu_selector(NOVAPopup::onMore), 32.f}
+};
 
         for (auto const& tab : tabs) {
             auto sprite = ButtonSprite::create(tab.title);
