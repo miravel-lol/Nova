@@ -90,7 +90,7 @@ m_mainLayer->addChild(contentPanel, -1);
         m_pageLabel->setWidth(430.f);
 
         m_mainLayer->addChildAtPosition(
-            m_pageLabel, Anchor::Center, {48.f, 0.f}
+            m_pageLabel, Anchor::Center, {55.f, 0.f}
         );
     }
 
