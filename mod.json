@@ -1,0 +1,12 @@
+{
+  "geode": "v6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091"
+  },
+  "id": "miravel.nova",
+  "name": "NOVA",
+  "version": "v0.1.0",
+  "developer": "Miravel",
+  "description": "All-in-one utility and quality-of-life mod for Geometry Dash."
+}
