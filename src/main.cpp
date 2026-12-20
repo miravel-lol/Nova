@@ -87,7 +87,7 @@ Tab tabs[] = {
 
         m_pageLabel->setScale(0.34f);
         m_pageLabel->setAlignment(kCCTextAlignmentCenter);
-        m_pageLabel->setWidth(430.f);
+        m_pageLabel->setWidth(360.f);
 
         m_mainLayer->addChildAtPosition(
             m_pageLabel, Anchor::Center, {55.f, 0.f}
