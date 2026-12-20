@@ -13,6 +13,21 @@ protected:
             return false;
 
         this->setTitle("NOVA");
+        // Left navigation panel
+auto sidebar = CCLayerColor::create(
+    ccc4(32, 27, 49, 255),
+    88.f, 170.f
+);
+sidebar->setPosition({10.f, 25.f});
+m_mainLayer->addChild(sidebar, -1);
+
+// Main content panel
+auto contentPanel = CCLayerColor::create(
+    ccc4(39, 35, 57, 255),
+    240.f, 170.f
+);
+contentPanel->setPosition({105.f, 25.f});
+m_mainLayer->addChild(contentPanel, -1);
 
         auto menu = CCMenu::create();
         menu->setPosition(CCPointZero);
