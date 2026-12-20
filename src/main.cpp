@@ -39,6 +39,7 @@ protected:
             );
 
             button->setScale(0.62f);
+            button->m_animationEnabled = false;
             button->m_scaleMultiplier = 1.0f;
             button->setPosition({45.f, tab.y});
 
